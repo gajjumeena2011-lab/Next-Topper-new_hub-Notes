@@ -4,11 +4,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="NEXT TOPPER — free study notes and learning resources for CBSE Class 9 and Class 10.">
-  <meta name="theme-color" content="#155eef">
+  <meta name="theme-color" content="#071a3d">
   <title>NEXT TOPPER | Class 9 & 10 Study Notes</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* NEXT TOPPER welcome entrance */
+    .welcome-screen {
+      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+      overflow: hidden; padding: 28px 20px; color: #fff;
+      background: radial-gradient(circle at 78% 22%, #174da0 0, transparent 34%),
+                  radial-gradient(circle at 12% 88%, #102d62 0, transparent 38%),
+                  linear-gradient(135deg, #06132d 0%, #0a2450 52%, #071a3d 100%);
+      transition: opacity .75s ease, visibility .75s ease;
+    }
+    .welcome-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+    .welcome-glow { position:absolute; width: min(70vw, 650px); aspect-ratio:1; border:1px solid #83b5ff25;
+      border-radius:50%; animation: welcomePulse 6s ease-in-out infinite; }
+    .welcome-glow::before,.welcome-glow::after { content:""; position:absolute; inset:9%; border:1px solid #83b5ff20; border-radius:50%; }
+    .welcome-glow::after { inset:19%; border-style:dashed; }
+    .welcome-content { position:relative; z-index:1; width:min(780px,100%); text-align:center; animation: welcomeRise 1s ease both; }
+    .welcome-brand { display:inline-flex; align-items:center; gap:12px; margin-bottom: clamp(38px,8vh,72px);
+      font:800 17px Manrope, sans-serif; letter-spacing:1.3px; }
+    .welcome-brand-mark { display:grid; place-items:center; width:44px; height:44px; border-radius:14px;
+      color:#fff; background:linear-gradient(145deg,#3c8cff,#155eef); box-shadow:0 10px 35px #1766f866; font-size:22px; }
+    .welcome-kicker { color:#91bbff; font-size:11px; font-weight:800; letter-spacing:3px; text-transform:uppercase; }
+    .welcome-title { margin:20px 0 17px; color:#fff; font:800 clamp(36px,7vw,76px)/1.08 Manrope,sans-serif; letter-spacing:-2.5px; }
+    .welcome-title span { display:block; color:#69a5ff; }
+    .welcome-copy { max-width:560px; margin:0 auto; color:#c2d2ec; font-size:clamp(14px,2vw,18px); line-height:1.8; }
+    .welcome-enter { display:inline-flex; align-items:center; justify-content:center; gap:18px; margin-top:36px; padding:17px 27px;
+      border:1px solid #83b5ff66; border-radius:12px; color:#fff; background:linear-gradient(110deg,#1764ed,#3687ff);
+      box-shadow:0 12px 35px #1764ed55; font-weight:800; font-size:14px; letter-spacing:.5px; cursor:pointer;
+      transition:transform .2s ease, box-shadow .2s ease; }
+    .welcome-enter:hover { transform:translateY(-3px); box-shadow:0 17px 42px #1764ed77; }
+    .welcome-enter:focus-visible,.welcome-skip:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+    .welcome-skip { display:block; margin:17px auto 0; border:0; color:#a9bfdf; background:transparent; cursor:pointer; font-size:12px; }
+    .welcome-footer { position:absolute; bottom:24px; left:16px; right:16px; color:#91a9ca; text-align:center; font-size:10px; letter-spacing:2px; }
+    .welcome-spark { position:absolute; width:6px; height:6px; border-radius:50%; background:#8dc0ff; box-shadow:0 0 18px 4px #5ba2ff80; animation: welcomeFloat 5s ease-in-out infinite; }
+    .welcome-spark.one { top:22%; left:17%; } .welcome-spark.two { top:31%; right:17%; animation-delay:1.4s; }
+    .welcome-spark.three { bottom:23%; left:25%; animation-delay:2.2s; }
+    @keyframes welcomePulse { 0%,100%{transform:scale(.96);opacity:.55} 50%{transform:scale(1.04);opacity:1} }
+    @keyframes welcomeRise { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes welcomeFloat { 0%,100%{transform:translateY(0);opacity:.55} 50%{transform:translateY(-18px);opacity:1} }
+    @media (prefers-reduced-motion:reduce) { .welcome-screen,.welcome-content,.welcome-glow,.welcome-spark { animation:none!important; transition:none!important; } }
+  </style>
 </head>
 <body>
+  <section class="welcome-screen" id="welcomeScreen" aria-label="NEXT TOPPER welcome screen">
+    <div class="welcome-glow" aria-hidden="true"></div>
+    <span class="welcome-spark one" aria-hidden="true"></span>
+    <span class="welcome-spark two" aria-hidden="true"></span>
+    <span class="welcome-spark three" aria-hidden="true"></span>
+    <div class="welcome-content">
+      <div class="welcome-brand"><span class="welcome-brand-mark">N</span><span>NEXT <span style="color:#69a5ff">TOPPER</span></span></div>
+      <div class="welcome-kicker">LEARN · PRACTISE · ACHIEVE</div>
+      <h1 class="welcome-title">YOUR JOURNEY TO<span>SUCCESS STARTS HERE.</span></h1>
+      <p class="welcome-copy">A smarter place to learn, revise and grow. Explore student-friendly notes and study resources for CBSE Class 9 and Class 10.</p>
+      <button class="welcome-enter" id="welcomeEnter" type="button">EXPLORE NEXT TOPPER <span aria-hidden="true">→</span></button>
+      <button class="welcome-skip" id="welcomeSkip" type="button">Skip intro</button>
+    </div>
+    <div class="welcome-footer">CLASS 9 &nbsp;·&nbsp; CLASS 10 &nbsp;·&nbsp; YOUR NEXT STEP BEGINS NOW</div>
+  </section>
+
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="NEXT TOPPER home">
@@ -20,7 +76,6 @@
       </div>
     </nav>
   </header>
-
   <main>
     <section class="hero" id="home">
       <div class="container hero-grid">
@@ -46,13 +101,11 @@
         </div>
       </div>
     </section>
-
     <section class="quick-stats container" id="classes">
       <a class="stat-card" href="#resources" data-class-link="9"><span class="stat-icon blue">09</span><span><b>Class 9</b><small>Explore study material</small></span><span class="stat-arrow">↗</span></a>
       <a class="stat-card" href="#resources" data-class-link="10"><span class="stat-icon violet">10</span><span><b>Class 10</b><small>Explore study material</small></span><span class="stat-arrow">↗</span></a>
       <div class="stat-card stat-note"><span class="stat-icon mint">✦</span><span><b>Study at your pace</b><small>Learn one topic at a time</small></span></div>
     </section>
-
     <section class="section container" id="subjects">
       <div class="section-heading"><div><span class="eyebrow">FIND YOUR SUBJECT</span><h2>Explore by subject</h2><p>Choose a subject to find notes and useful resources.</p></div><a class="text-link" href="#resources">All resources <span>→</span></a></div>
       <div class="subject-grid">
@@ -62,7 +115,6 @@
         <button class="subject-card" data-subject="English"><span class="subject-icon english">Aa</span><b>English</b><small>Literature & language practice</small><span class="card-arrow">↗</span></button>
       </div>
     </section>
-
     <section class="section resource-section" id="resources">
       <div class="container">
         <div class="section-heading resource-heading"><div><span class="eyebrow">LEARNING LIBRARY</span><h2>Notes & PDF resources</h2><p>Search resources or filter by class and subject.</p></div></div>
@@ -76,15 +128,30 @@
         <div class="upload-tip"><span class="tip-icon">＋</span><div><b>Have more notes to add?</b><p>Add your PDF files to the <code>pdfs</code> folder and update <code>resources.js</code>. See the README for simple instructions.</p></div></div>
       </div>
     </section>
-
     <section class="about-section" id="about">
       <div class="container about-grid"><div><span class="eyebrow">ABOUT NEXT TOPPER</span><h2>A helpful place<br>to keep learning.</h2></div><div><p>NEXT TOPPER is a student-focused learning resource website for Class 9 and Class 10. Our goal is to make revision easier with clear, well-organised notes and study materials.</p><p class="about-small">Always check your current school syllabus and textbook. Resources will be added and updated over time.</p></div></div>
     </section>
   </main>
-
   <footer class="footer">
     <div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">N</span><span>NEXT <b>TOPPER</b></span></a><p>Learn • Practise • Achieve</p><span>© <span id="year"></span> NEXT TOPPER. All rights reserved.</span></div>
   </footer>
   <script src="resources.js"></script><script src="script.js"></script>
+  <script>
+    (function () {
+      const screen = document.getElementById("welcomeScreen");
+      const enter = document.getElementById("welcomeEnter");
+      const skip = document.getElementById("welcomeSkip");
+      let alreadySeen = false;
+      try { alreadySeen = sessionStorage.getItem("nextTopperWelcomeSeen") === "yes"; } catch (e) {}
+      if (alreadySeen) screen.remove();
+      function leaveWelcome() {
+        screen.classList.add("is-leaving");
+        try { sessionStorage.setItem("nextTopperWelcomeSeen", "yes"); } catch (e) {}
+        window.setTimeout(() => screen.remove(), 800);
+      }
+      enter.addEventListener("click", leaveWelcome);
+      skip.addEventListener("click", leaveWelcome);
+    })();
+  </script>
 </body>
 </html>
